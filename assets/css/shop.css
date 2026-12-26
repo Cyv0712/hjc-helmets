@@ -21,6 +21,7 @@
 .hjc-clear a { display: inline-block; padding: 10px 0; font-weight: 600; }
 .js .hjc-filters__go { display: none; }
 @media (max-width: 599px) {
+	.hjc-filter-swatches { gap: 4px; }
 	.hjc-types-nav { gap: 8px; }
 	.hjc-types-nav a { padding: 0 16px; min-height: 48px; }
 	.hjc-filters__form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; width: 100%; }
