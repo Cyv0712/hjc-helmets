@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "760px", "wideSize": "1440px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "black", "name": "HJC black", "color": "#231916" },
+				{ "slug": "white", "name": "White", "color": "#ffffff" },
+				{ "slug": "silver", "name": "HJC silver", "color": "#d1d3d4" },
+				{ "slug": "mist", "name": "Light silver", "color": "#eceeef" },
+				{ "slug": "blue", "name": "HJC blue", "color": "#0052a4" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{ "slug": "text", "name": "Barlow", "fontFamily": "Barlow, 'Segoe UI', sans-serif" },
+				{ "slug": "display", "name": "Archivo", "fontFamily": "Archivo, 'Arial Black', sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "16px" },
+				{ "slug": "body", "name": "Body", "size": "18px" },
+				{ "slug": "large", "name": "Large", "size": "22px" },
+				{ "slug": "title", "name": "Title", "size": "clamp(28px, 3.2vw, 44px)" },
+				{ "slug": "display", "name": "Display", "size": "clamp(38px, 6vw, 88px)" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--mist)", "text": "var(--wp--preset--color--black)" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--text)", "fontSize": "18px", "lineHeight": "1.5" },
+		"elements": {
+			"heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "800", "fontStyle": "italic", "lineHeight": "1.05", "letterSpacing": "-0.02em" } },
+			"link": { "color": { "text": "var(--wp--preset--color--blue)" } },
+			"button": {
+				"color": { "background": "var(--wp--preset--color--blue)", "text": "var(--wp--preset--color--white)" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--text)", "fontWeight": "700", "fontSize": "18px" },
+				"border": { "radius": "6px" },
+				"spacing": { "padding": { "top": "14px", "right": "28px", "bottom": "14px", "left": "28px" } }
+			}
+		}
+	}
+}
