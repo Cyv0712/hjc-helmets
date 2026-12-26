@@ -132,11 +132,21 @@
 			select.hidden = true;
 			return { select, buttons, isColour };
 		});
+		// Sizes that are sold out in the chosen colour are crossed out. The list is false on helmets with very many variations.
+		const variations = JSON.parse(choices.dataset.product_variations || 'false') || [];
+		const soldOut = (select, value) => {
+			const matches = variations.filter(({ attributes }) => groups.every((g) => {
+				const want = g.select === select ? value : g.select.value;
+				const has = attributes[g.select.name];
+				return !want || !has || has === want;
+			}));
+			return matches.length > 0 && !matches.some((v) => v.is_in_stock);
+		};
 		const sync = () => groups.forEach(({ select, buttons, isColour }) => {
 			const open = new Set([...select.options].filter((o) => !o.disabled).map((o) => o.value));
 			buttons.forEach((b) => {
 				b.setAttribute('aria-pressed', String(b.value === select.value));
-				b.disabled = !open.has(b.value);
+				b.disabled = !open.has(b.value) || (!isColour && b.value !== select.value && soldOut(select, b.value));
 			});
 			if (isColour && world && colours[select.value]) world.style.setProperty('--tile', colours[select.value].tile);
 		});

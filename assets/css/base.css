@@ -13,7 +13,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--mist); color: var(--black); font: 500 18px/1.5 Barlow, "Segoe UI", sans-serif; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--mist); color: var(--black); font: 500 18px/1.5 Barlow, "Segoe UI", sans-serif; }
 img, svg { max-width: 100%; }
 img { height: auto; }
 h1, h2, h3 { font-family: var(--display); font-style: italic; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
@@ -25,6 +25,7 @@ a:hover { color: var(--black); }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .hjc-skip { position: absolute; left: 12px; top: -80px; z-index: 50; background: var(--black); color: var(--white); padding: 12px 20px; border-radius: var(--radius); }
 .hjc-skip:focus { top: 12px; color: var(--white); }
+main { flex: 1 0 auto; width: 100%; min-width: 0; }
 .hjc-wrap { width: 100%; padding-inline: var(--edge); }
 
 /* Buttons */
@@ -47,8 +48,8 @@ textarea { padding-block: 12px; }
 
 /* Header */
 .hjc-header { background: var(--mist); position: relative; z-index: 10; }
-.hjc-header__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-block: 14px; }
-.hjc-logo { display: block; flex: none; }
+.hjc-header__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-block: 14px; }
+.hjc-logo { display: block; flex: none; padding: 3px 0; }
 .hjc-logo img, .custom-logo { display: block; width: 126px; height: auto; }
 .hjc-nav { order: 3; width: 100%; }
 .hjc-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
@@ -91,4 +92,9 @@ textarea { padding-block: 12px; }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 	*, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media (max-width: 420px) {
+	.hjc-header__row { column-gap: 8px; }
+	.hjc-header .hjc-logo img { width: 112px; }
+	.hjc-cart { padding: 0 14px; margin-left: 0; }
 }
