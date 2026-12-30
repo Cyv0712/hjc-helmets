@@ -27,6 +27,9 @@ add_action(
 	50
 );
 
+/* How many helmets come at a time. The store adds the next lot as someone scrolls. Rows are 2, 3 or 4 wide, so 24 always fills them. */
+add_filter( 'loop_shop_per_page', fn() => 24, 20 );
+
 // The trail of links is useful on a product, and noise on the store page.
 add_action(
 	'wp',
@@ -131,6 +134,14 @@ function hjc_tile_options( $product ) {
 	return array( 'colours' => $colours, 'sizes' => wp_list_pluck( $sizes, 'name', 'slug' ) );
 }
 
+/** A price for a store tile: whole amounts lose their ".00", so prices are quicker to compare. */
+function hjc_tile_price( $product ) {
+	add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
+	$html = $product->get_price_html();
+	remove_filter( 'woocommerce_price_trim_zeros', '__return_true' );
+	return $html;
+}
+
 /* ---------- Product page ---------- */
 
 // Put the product inside its colour's world, and hand the script every colour it can switch to.
@@ -170,9 +181,103 @@ add_action(
 	50
 );
 
+// Name, price and choices come first. The short description follows the button, so the button stays high on a phone.
+remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
+add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 35 );
+
+// Whole amounts lose their ".00" here too, as they do in the store.
+add_filter(
+	'woocommerce_price_trim_zeros',
+	function ( $trim ) {
+		return $trim || is_product();
+	}
+);
+
+// Above this many variations WooCommerce looks each one up as it is picked, and sold-out sizes can't be crossed out. Seven colours in five sizes is already past its own limit of 30.
+add_filter(
+	'woocommerce_ajax_variation_threshold',
+	function () {
+		return 100;
+	}
+);
+
+// Colours and sizes are already in the buy box, so "Additional information" only shows when there is something else in it.
+add_filter(
+	'woocommerce_product_tabs',
+	function ( $tabs ) {
+		global $product;
+		if ( ! isset( $tabs['additional_information'] ) || ! $product instanceof WC_Product || $product->has_weight() || $product->has_dimensions() ) {
+			return $tabs;
+		}
+		foreach ( $product->get_attributes() as $attribute ) {
+			if ( $attribute instanceof WC_Product_Attribute && $attribute->get_visible() && ! $attribute->get_variation() ) {
+				return $tabs;
+			}
+		}
+		unset( $tabs['additional_information'] );
+		return $tabs;
+	},
+	90
+);
+
+// Show those sections one under the other, so nothing waits behind a tab. Sections added by plugins still appear.
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
+add_action(
+	'woocommerce_after_single_product_summary',
+	function () {
+		$tabs = apply_filters( 'woocommerce_product_tabs', array() );
+		if ( ! $tabs ) {
+			return;
+		}
+		echo '<div class="hjc-more">';
+		foreach ( $tabs as $key => $tab ) {
+			if ( isset( $tab['callback'] ) ) {
+				printf( '<section class="hjc-more__part" id="tab-%s">', esc_attr( $key ) );
+				call_user_func( $tab['callback'], $key, $tab );
+				echo '</section>';
+			}
+		}
+		do_action( 'woocommerce_product_after_tabs' );
+		echo '</div>';
+	},
+	10
+);
+
+// The review form stays folded away until someone wants to write one.
+add_action(
+	'comment_form_before',
+	function () {
+		if ( is_product() ) {
+			printf( '<details class="hjc-write"><summary>%s</summary>', esc_html__( 'Write a review', 'hjc-helmets' ) );
+		}
+	}
+);
+add_action(
+	'comment_form_after',
+	function () {
+		if ( is_product() ) {
+			echo '</details>';
+		}
+	}
+);
+
+add_filter(
+	'woocommerce_sale_flash',
+	function () {
+		return '<span class="onsale">' . esc_html__( 'Sale', 'hjc-helmets' ) . '</span>';
+	}
+);
+
+add_filter(
+	'woocommerce_product_related_products_heading',
+	function () {
+		return __( 'More helmets', 'hjc-helmets' );
+	}
+);
+
 add_filter(
 	'woocommerce_output_related_products_args',
 	function ( $args ) {
-		return array( 'posts_per_page' => 3, 'columns' => 3 ) + $args;
+		return array( 'posts_per_page' => 4, 'columns' => 4 ) + $args;
 	}
 );

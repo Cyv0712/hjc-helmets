@@ -2,3 +2,12 @@
 .hjc-hero__title { font-size: clamp(34px, 8vw, 120px); }
 .hjc-inside { min-height: 0; }
 .hjc-hero__stage .wp-block-image { max-width: none; }
+/* The photo credit shows in the footer on the site. Here it sits on the photo, so it can be edited. */
+.hjc-hero__stage figcaption { display: block; position: absolute; right: 16px; bottom: 16px; color: #fff; }
+.hjc-hero__stage::after { pointer-events: none; }
+/* The editor has no fixed screen height, and every picture has to be clickable. */
+.hjc-hero { min-height: 640px; }
+.hjc-hero .hjc-hero__stage, .hjc-type .wp-block-image, .hjc-closing .wp-block-image { z-index: 0; }
+.hjc-hero__title, .hjc-hero__controls, .hjc-type :is(h3, p), .hjc-closing :is(h2, .wp-block-buttons) { position: relative; z-index: 1; }
+.hjc-type::after { z-index: 0; pointer-events: none; }
+.hjc-type h3 a::after { content: none; }

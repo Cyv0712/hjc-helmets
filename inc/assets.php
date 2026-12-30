@@ -51,11 +51,35 @@ add_action(
 						'addUrl'  => WC_AJAX::get_endpoint( 'add_to_cart' ),
 						'cartUrl' => wc_get_cart_url(),
 						'text'    => array(
+							/* translators: %s: colour name */
+							'angles'  => __( 'Other angles shown in %s', 'hjc-helmets' ),
 							'add'    => __( 'Add to cart', 'hjc-helmets' ),
+							'quick'  => __( 'Add to cart in size', 'hjc-helmets' ),
+							'filter' => __( 'Filter', 'hjc-helmets' ),
+							'hide'   => __( 'Hide filters', 'hjc-helmets' ),
+							'show'   => __( 'Show filters', 'hjc-helmets' ),
+							'more'   => __( 'Show more helmets', 'hjc-helmets' ),
+							'loading' => __( 'Loading more helmets', 'hjc-helmets' ),
+							/* translators: 1: helmets on the page, 2: helmets in the list */
+							'shown'  => __( '%1$s of %2$s helmets shown', 'hjc-helmets' ),
 							'adding' => __( 'Adding', 'hjc-helmets' ),
 							'added'  => __( 'Added', 'hjc-helmets' ),
+							'sold'   => __( 'Sold out', 'hjc-helmets' ),
+							'size'   => __( 'Size', 'hjc-helmets' ),
+							'choose' => __( 'Choose a size', 'hjc-helmets' ),
+							'pick'   => __( 'Choose an option', 'hjc-helmets' ),
+							/* translators: %d: photo number */
+							'photo'  => __( 'Photo %d', 'hjc-helmets' ),
 							/* translators: %s: helmet name, colour and size */
 							'done'   => __( '%s is in your cart.', 'hjc-helmets' ),
+							/* translators: %s: size */
+							'yourSize' => __( 'Your size is %s.', 'hjc-helmets' ),
+							/* translators: %s: size */
+							'pickSize' => __( 'Pick %s', 'hjc-helmets' ),
+							/* translators: 1: smaller size, 2: bigger size, 3: size to try first */
+							'between'  => __( 'You’re between %1$s and %2$s. Try %3$s first.', 'hjc-helmets' ),
+							'notMade'  => __( 'This helmet doesn’t come in that size.', 'hjc-helmets' ),
+							'noSize'   => __( 'That is outside this chart. Measure again to be sure.', 'hjc-helmets' ),
 							'view'   => __( 'View cart', 'hjc-helmets' ),
 							'error'  => __( 'That did not go into the cart. Check your connection and try again.', 'hjc-helmets' ),
 						),
@@ -70,7 +94,7 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		foreach ( array( 'archivo-italic-100-900-latin', 'barlow-normal-500-latin' ) as $font ) {
+		foreach ( array( 'archivo-normal-100-900-latin', 'barlow-normal-400-latin' ) as $font ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( "assets/fonts/$font.woff2" ) ) );
 		}
 	},

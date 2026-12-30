@@ -1,89 +1,201 @@
-/* Landing page sections. The page is complete without JavaScript; landing.js adds the wind. */
+/* Landing page sections. The page is complete without JavaScript; landing.js adds the wind.
+   One idea runs through it: a dark studio, big helmets, and colour that only comes from the paint and the light on it. */
 :where(.hjc-landing) > *, :where(.hjc-landing .wp-block-group) > * { margin-block: 0; }
+.hjc-landing { --pad: clamp(72px, 9vw, 136px); }
+.hjc-landing :is(.hjc-types, .hjc-featured) > h2, .hjc-featured__head h2, .hjc-paints > h2 { font-size: clamp(32px, 4.2vw, 64px); max-width: calc(14em + 2 * var(--edge)); }
+.hjc-landing .wp-block-button__link { min-height: 56px; padding-inline: 36px; }
 
-/* Wind tunnel */
-.hjc-hero { overflow: hidden; background: linear-gradient(var(--mist), var(--white) 55%, var(--silver)); padding-bottom: 48px; }
-.hjc-hero__title { margin: 0; padding: clamp(20px, 3vw, 44px) var(--edge) 0; font-size: clamp(38px, 10.2vw, 156px); font-weight: 880; font-stretch: 112%; line-height: 0.95; letter-spacing: -0.03em; white-space: nowrap; }
-.hjc-hero__stage { position: relative; height: clamp(300px, 41vw, 600px); }
-.hjc-hero__stage .wp-block-image { position: absolute; left: 50%; top: 50%; width: clamp(290px, 38vw, 560px); margin: 0; transform: translate(-49%, -51%); }
-.hjc-hero__stage img { display: block; width: 100%; }
-.hjc-air { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hjc-hero__controls { position: relative; padding-inline: var(--edge); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 56px; }
+/* The header sits on top of the tunnel. The body is its anchor, so it stays below the WordPress admin bar. */
+body.home { position: relative; }
+.home .hjc-header { position: absolute; inset: 0 0 auto; background: none; color: var(--white); }
+.home .hjc-header :is(.hjc-tools__account, .hjc-search summary) { color: var(--white); }
+.home .hjc-header :is(.hjc-tools__account, .hjc-search summary):hover, .home .hjc-search[open] summary { background: var(--white); color: var(--black); }
+.home .hjc-header .hjc-search__panel { color: var(--black); }
+.home .hjc-header .hjc-cart { background: var(--white); color: var(--black); }
+.home .hjc-header .hjc-cart:hover { background: var(--blue-light); }
+.home .hjc-header :focus-visible { outline-color: var(--blue-light); }
+.home .hjc-header .hjc-search__panel :focus-visible { outline-color: var(--blue); }
+
+/* Wind over the rider: a full-screen photo, darkened only at the edges where words sit on it.
+   On phones and upright tablets the photo starts below the headline and is cropped close on the helmet.
+   --top is where it starts. */
+.hjc-hero { --top: 150px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(620px, 100svh); padding: 132px 0 24px; background: var(--night); color: var(--white); }
+.hjc-hero :focus-visible { outline-color: var(--blue-light); }
+.hjc-hero__title { margin: 0; padding: 0 var(--edge); font-size: clamp(56px, 16.4vw, 104px); line-height: 0.96; letter-spacing: -0.035em; max-width: calc(5em + 2 * var(--edge)); }
+.hjc-hero .hjc-hero__stage { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.hjc-hero__stage .wp-block-image { position: absolute; inset: var(--top) 0 auto; height: 100%; margin: 0; }
+.hjc-hero__stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 53% 0; }
+.hjc-hero__stage figcaption { display: none; }
+.hjc-hero__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night) var(--top), rgb(11 13 16 / 0.5) calc(var(--top) + 90px), transparent calc(var(--top) + 180px), transparent 58%, rgb(11 13 16 / 0.92) 80%); }
+.hjc-air { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(transparent calc(var(--top) + 50px), #000 calc(var(--top) + 150px), #000 62%, transparent 80%); }
+.hjc-hero .hjc-hero__controls { margin-top: auto; }
+.hjc-hero__controls { padding-inline: var(--edge); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 56px; }
 .hjc-wind { flex: 999 1 420px; min-width: 0; }
-.hjc-wind__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-weight: 600; }
-.hjc-wind output { font: italic 800 clamp(28px, 4vw, 52px)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hjc-wind input { appearance: none; display: block; width: 100%; height: 48px; margin: 8px 0 0; background: transparent; cursor: grab; border-radius: var(--radius); }
+.hjc-wind__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 500; }
+.hjc-wind output { font: 600 clamp(24px, 2.4vw, 34px)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hjc-wind input { appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: transparent; cursor: grab; border-radius: var(--radius); }
 .hjc-wind input:active { cursor: grabbing; }
-.hjc-wind input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--blue) var(--fill, 80%), #a9adb0 0); }
-.hjc-wind input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--blue) var(--fill, 80%), #a9adb0 0); }
-.hjc-wind input::-webkit-slider-thumb { appearance: none; width: 56px; height: 36px; margin-top: -14px; border-radius: var(--radius); background: var(--black); transform: skewX(-12deg); }
-.hjc-wind input::-moz-range-thumb { width: 56px; height: 36px; border: 0; border-radius: var(--radius); background: var(--black); transform: skewX(-12deg); }
-.hjc-hero .wp-block-buttons { flex: 1 0 auto; }
+.hjc-wind input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--blue-light) var(--fill, 80%), rgb(255 255 255 / 0.32) 0); }
+.hjc-wind input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--blue-light) var(--fill, 80%), rgb(255 255 255 / 0.32) 0); }
+.hjc-wind input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--white); }
+.hjc-wind input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--white); }
+.hjc-hero .wp-block-buttons { flex: 1 0 auto; margin: 0; }
 .hjc-hero .wp-block-button, .hjc-hero .wp-block-button__link { width: 100%; }
-.hjc-landing .wp-block-button__link { min-height: 64px; padding-inline: 40px; font-size: 20px; }
+.hjc-hero .wp-block-button__link:hover, .hjc-closing .wp-block-button__link:hover { background: var(--white); color: var(--black); }
+@media (min-width: 600px) { .hjc-hero { --top: 210px; padding-bottom: 40px; } }
+@media (min-width: 760px) and (min-aspect-ratio: 7 / 5) {
+	.hjc-hero { padding-top: 120px; }
+	.hjc-hero .hjc-hero__title { margin-block: auto; font-size: clamp(64px, 8.4vw, 124px); }
+	.hjc-hero .hjc-hero__controls { margin-top: 0; }
+	.hjc-hero__stage .wp-block-image { inset: 0; }
+	.hjc-hero__stage img { object-position: 100% 40%; }
+	.hjc-hero__stage::after { background: linear-gradient(rgb(11 13 16 / 0.72), transparent 24%, transparent 60%, rgb(11 13 16 / 0.9) 92%), linear-gradient(90deg, rgb(11 13 16 / 0.8), rgb(11 13 16 / 0.35) 34%, transparent 56%); }
+	.hjc-air { mask-image: linear-gradient(transparent 4%, #000 20%, #000 66%, transparent 84%); }
+}
 
-/* Helmet styles */
-.hjc-types { overflow: clip; background: var(--white); padding: clamp(72px, 9vw, 128px) var(--edge); }
-.hjc-types > h2 { font-size: clamp(28px, 3.2vw, 46px); margin-bottom: clamp(24px, 3vw, 48px); }
-.hjc-type { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 38vw, 200px); align-items: center; gap: 0 20px; padding: 12px 0; }
-.hjc-type:not(.has-line) { border-bottom: 4px solid var(--silver); }
-.hjc-type__line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hjc-type h3 { font-size: clamp(34px, 7.4vw, 110px); font-weight: 880; line-height: 1; letter-spacing: -0.03em; font-stretch: var(--width, 100%); white-space: nowrap; }
-.hjc-type:nth-of-type(1) { --width: 125%; }
-.hjc-type:nth-of-type(2) { --width: 108%; }
-.hjc-type:nth-of-type(3) { --width: 90%; }
-.hjc-type:nth-of-type(4) { --width: 74%; }
-.hjc-type h3 a { display: inline-block; padding: 4px 0; color: inherit; text-decoration: none; }
-.hjc-type h3 a:hover { color: var(--blue); }
+/* On the narrowest phones the header takes a third row, so everything starts lower. */
+@media (max-width: 359px) {
+	.hjc-hero { --top: 190px; padding-top: 180px; }
+}
+
+/* Helmet styles: four dark sets, each lit in one colour, with the helmet running out of frame. */
+.hjc-types { background: var(--white); padding: var(--pad) 0 0; }
+.hjc-types > h2 { padding-inline: var(--edge); margin-bottom: clamp(28px, 4vw, 56px); }
+.hjc-types { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hjc-types > h2 { grid-column: 1 / -1; }
+.hjc-types > .hjc-type { margin: 0; }
+.hjc-type { --light: #b3202c; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(300px, 84vw, 420px); padding: 24px var(--gutter); color: var(--white); background: radial-gradient(circle at 68% 34%, color-mix(in srgb, var(--light) 88%, white), color-mix(in srgb, var(--light) 58%, var(--night)) 34%, var(--night) 78%); }
+.hjc-type:nth-of-type(2) { --light: #1562b8; }
+.hjc-type:nth-of-type(3) { --light: #4d8a1c; }
+.hjc-type:nth-of-type(4) { --light: #a8970e; }
+.hjc-type::after { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(8 9 11 / 0.88) 72%); }
+.hjc-type h3 { font-size: clamp(30px, 2.7vw, 42px); font-weight: 600; white-space: nowrap; }
+.hjc-type h3 a { color: inherit; text-decoration: none; }
 .hjc-type h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.hjc-type p { margin: 0; position: relative; grid-column: 1; align-self: start; padding-top: 6px; }
-.hjc-type .wp-block-image { position: relative; grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-.hjc-type img { display: block; width: 100%; }
-@media (max-width: 759px) { .hjc-type h3 { font-stretch: 78%; } }
-@media (min-width: 760px) {
-	.hjc-type { grid-template-columns: minmax(0, 1fr) 230px 230px; gap: 0 32px; }
-	.hjc-type p { grid-column: 2; grid-row: 1; align-self: center; padding: 0; }
-	.hjc-type .wp-block-image { grid-column: 3; grid-row: 1; }
+.hjc-type h3 a:focus-visible { outline: none; }
+.hjc-type h3 a:focus-visible::after { outline: 3px solid var(--white); outline-offset: -7px; }
+.hjc-type:hover h3 a { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.hjc-type p { margin: 0; padding-top: 8px; max-width: 24em; }
+.hjc-type .wp-block-image { position: absolute; z-index: -2; left: 12%; top: -4%; width: 112%; margin: 0; }
+.hjc-type img { display: block; width: 100%; filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.5)); }
+@media (min-width: 640px) {
+	.hjc-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.hjc-type { min-height: 56vw; }
+}
+@media (min-width: 1100px) {
+	.hjc-types { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.hjc-type { min-height: clamp(520px, 46vw, 760px); padding: 32px clamp(20px, 2vw, 36px); }
+	.hjc-type:first-of-type { padding-left: var(--gutter); }
+	.hjc-type .wp-block-image { left: 4%; top: 5%; width: 150%; }
+	.hjc-type p { min-height: 3.9em; }
+}
+
+/* Painted helmets: one big helmet on a stage, and the light behind it takes its colour from the paint. */
+@property --light { syntax: "<color>"; inherits: true; initial-value: #1562b8; }
+.hjc-paints { position: relative; background: var(--night); color: var(--white); padding: clamp(56px, 6vw, 88px) 0 clamp(32px, 3.4vw, 48px); }
+.hjc-paints > h2 { padding-inline: var(--edge); max-width: none; position: relative; z-index: 1; }
+.hjc-paints :focus-visible { outline-color: var(--white); }
+.hjc-paint__list { list-style: none; margin: 0; padding: 24px var(--edge); display: flex; gap: 16px; overflow-x: auto; }
+.hjc-paint__item { flex: 0 0 min(80vw, 420px); }
+.hjc-paint__photo { display: block; }
+.hjc-paint__photo img { display: block; width: 100%; filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.5)); }
+.hjc-paint__name { margin: 0; font: 600 clamp(26px, 3.4vw, 52px)/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.hjc-paint__name a { color: inherit; text-decoration: none; }
+.hjc-paint__name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.hjc-paint__price { margin: 6px 0 0; font-size: 20px; font-weight: 500; }
+.hjc-paint__picks { display: none; }
+.js .hjc-paint { --light: #1562b8; position: relative; isolation: isolate; transition: --light 0.6s; }
+.js .hjc-paint::before { content: ""; position: absolute; z-index: -1; inset: -160px 0 0; background: radial-gradient(ellipse 58% 52% at 50% 46%, color-mix(in srgb, var(--light) 82%, white), color-mix(in srgb, var(--light) 48%, var(--night)) 42%, transparent 82%); }
+.js .hjc-paint__list { display: grid; overflow: hidden; padding-block: 0; }
+.js .hjc-paint__item { grid-area: 1 / 1; display: grid; align-content: end; visibility: hidden; transition: visibility 0.55s; }
+.js .hjc-paint__item > :not(.hjc-paint__photo) { opacity: 0; transition: opacity 0.2s; }
+.js .hjc-paint__item.is-on { visibility: visible; transition: none; }
+.js .hjc-paint__item.is-on > * { opacity: 1; }
+.js .hjc-paint__photo { width: min(100%, 860px, 92svh); margin: -2% auto -4%; }
+.js .hjc-paint__picks { display: flex; gap: 8px; margin-top: 20px; padding: 6px var(--edge); overflow-x: auto; scrollbar-width: none; }
+.hjc-paint__picks::-webkit-scrollbar { display: none; }
+.hjc-paint__picks button { flex: 1 0 88px; max-width: 168px; padding: 8px; border: 0; border-bottom: 3px solid rgb(255 255 255 / 0.28); background: none; cursor: pointer; transition: border-color 0.2s; }
+.hjc-paint__picks button:hover { border-color: rgb(255 255 255 / 0.7); }
+.hjc-paint__picks button[aria-pressed="true"] { border-color: var(--white); }
+.hjc-paint__picks img { display: block; width: 100%; opacity: 0.72; transition: opacity 0.2s; }
+.hjc-paint__picks button:is(:hover, [aria-pressed="true"]) img { opacity: 1; }
+@media (min-width: 900px) {
+	/* Name on the left and price on the right, level with the bottom of the helmet. */
+	.js .hjc-paint__item { grid-template-columns: 1fr auto; align-items: end; }
+	.js .hjc-paint__list { margin-top: -72px; }
+	.js .hjc-paint__photo { grid-column: 1 / -1; width: min(100%, 980px, 78svh); }
+	.js .hjc-paint__price { font-size: 26px; margin: 0; }
 }
 
 /* Look closer */
-.hjc-inside { background: var(--black); color: var(--white); overflow: hidden; padding: clamp(72px, 9vw, 120px) var(--edge); display: grid; gap: 40px 72px; align-items: center; }
+.hjc-inside { background: radial-gradient(ellipse 60% 70% at 30% 46%, #4a5159, #23272c 48%, var(--night) 88%); color: var(--white); overflow: hidden; padding: var(--pad) var(--edge); display: grid; gap: 40px 72px; align-items: center; }
 .hjc-inside :focus-visible { outline-color: var(--white); }
-.hjc-inside__helmet { position: relative; max-width: 760px; width: 100%; margin-inline: auto; }
+.hjc-inside__helmet { position: relative; max-width: 1000px; width: 100%; margin-inline: auto; }
 .hjc-inside__helmet .wp-block-image { margin: 0; }
-.hjc-inside__helmet img { display: block; width: 100%; }
+.hjc-inside__helmet img { display: block; width: 100%; filter: drop-shadow(0 34px 38px rgb(0 0 0 / 0.5)); }
 .hjc-point + .hjc-point { margin-top: 40px; }
-.hjc-point h2 { font-size: clamp(38px, 5.4vw, 84px); font-stretch: 115%; line-height: 1; margin: 0 0 20px; }
-.hjc-point p { font-size: 22px; max-width: 26em; }
+.hjc-point h2 { font-size: clamp(38px, 5vw, 76px); margin: 0 0 16px; }
+.hjc-point p { font-size: 22px; max-width: 24em; }
 .hjc-inside.is-live .hjc-inside__points { display: grid; }
 .hjc-inside.is-live .hjc-point { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transform: translateX(-32px); transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s; }
 .hjc-inside.is-live .hjc-point.is-on { visibility: visible; opacity: 1; transform: none; }
 .hjc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.hjc-tabs button { min-height: 48px; padding: 0 20px; border: 2px solid var(--white); border-radius: var(--radius); background: transparent; color: var(--white); font: 600 18px/1 Barlow, sans-serif; cursor: pointer; }
+.hjc-tabs button { min-height: 48px; padding: 0 20px; border: 1px solid var(--white); border-radius: var(--radius); background: transparent; color: var(--white); font: 500 18px/1 Barlow, sans-serif; cursor: pointer; }
 .hjc-tabs button[aria-pressed="true"] { background: var(--white); color: var(--black); }
-.hjc-spot { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border: 4px solid var(--black); border-radius: 50%; background: var(--white); color: var(--black); cursor: pointer; display: grid; place-items: center; transition: transform 0.25s, background-color 0.2s; }
-.hjc-spot::before, .hjc-spot::after { content: ""; grid-area: 1 / 1; width: 18px; height: 4px; border-radius: 2px; background: currentColor; transition: transform 0.25s; }
+.hjc-spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 4px solid #23272c; border-radius: 50%; background: var(--white); color: var(--black); cursor: pointer; display: grid; place-items: center; transition: transform 0.25s, background-color 0.2s; }
+.hjc-spot::before, .hjc-spot::after { content: ""; grid-area: 1 / 1; width: 14px; height: 2px; background: currentColor; transition: transform 0.25s; }
 .hjc-spot::after { transform: rotate(90deg); }
 .hjc-spot[aria-pressed="true"] { background: var(--blue); color: var(--white); transform: scale(1.15); }
 .hjc-spot[aria-pressed="true"]::after { transform: none; }
-@media (min-width: 960px) { .hjc-inside { grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); min-height: 100vh; } }
+@media (min-width: 960px) {
+	.hjc-inside { grid-template-columns: minmax(0, 1.7fr) minmax(340px, 1fr); min-height: 100vh; padding-block: 40px; }
+	.hjc-inside__helmet { width: min(100%, 108vh); margin-inline: auto 0; }
+}
 
 /* Featured helmets */
-.hjc-featured { padding: clamp(72px, 9vw, 120px) var(--edge); background: var(--mist); }
+.hjc-featured { padding: var(--pad) var(--edge); background: var(--white); }
 .hjc-featured__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; margin-bottom: 36px; }
-.hjc-featured__head h2 { font-size: clamp(34px, 5.6vw, 88px); font-stretch: 115%; line-height: 1; }
-.hjc-featured__head a { display: inline-block; padding: 10px 0; font-weight: 700; }
+.hjc-featured__head a { display: inline-block; padding: 10px 0; font-weight: 500; }
 .hjc-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
-.hjc-cards li { flex: 1 1 300px; min-width: 0; background: var(--tile); border-radius: var(--radius); }
+.hjc-cards li { flex: 1 1 300px; min-width: 0; position: relative; background: radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--tile) 34%, transparent), transparent 72%), var(--studio); border-radius: var(--radius); }
 .hjc-cards li:first-child { flex: 2 1 480px; }
-.hjc-cards a { display: grid; grid-template: auto 1fr / 1fr auto; gap: 24px 16px; min-height: clamp(360px, 36vw, 500px); padding: 28px; color: var(--black); text-decoration: none; border-radius: inherit; }
-.hjc-card__name { font: italic 800 22px/1.2 var(--display); font-stretch: 110%; }
-.hjc-card__price { font-weight: 700; font-size: 20px; }
-.hjc-cards a:hover .hjc-card__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.hjc-cards img { grid-column: 1 / -1; place-self: center; width: min(100%, 460px); }
+.hjc-cards a { display: grid; grid-template: auto 1fr / 1fr auto; gap: 16px; min-height: clamp(360px, 38vw, 560px); padding: 28px; color: var(--black); text-decoration: none; border-radius: inherit; }
+.hjc-card__name { font: 600 22px/1.3 var(--display); }
+.hjc-card__price { font-weight: 500; font-size: 20px; }
+.hjc-cards a:hover .hjc-card__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hjc-cards img { grid-column: 1 / -1; place-self: center; width: min(108%, 620px); max-width: none; filter: drop-shadow(0 22px 20px rgb(35 25 22 / 0.24)); }
 
-/* Closing call */
-.hjc-closing { position: relative; overflow: hidden; background: var(--silver); padding: clamp(80px, 10vw, 150px) var(--edge); }
-.hjc-closing::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 520' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23e4e6e7' stroke-width='10'%3E%3Cpath d='M0 60C400 60 500 200 800 180S1200 40 1440 70'/%3E%3Cpath d='M0 130C400 130 500 270 800 250S1200 110 1440 140'/%3E%3Cpath d='M0 200C400 200 500 340 800 320S1200 180 1440 210'/%3E%3Cpath d='M0 270C400 270 500 410 800 390S1200 250 1440 280'/%3E%3Cpath d='M0 340C400 340 500 480 800 460S1200 320 1440 350'/%3E%3Cpath d='M0 410C400 410 500 550 800 530S1200 390 1440 420'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%; }
-.hjc-closing > * { position: relative; }
-.hjc-closing h2 { font-size: clamp(38px, 9vw, 140px); font-weight: 880; font-stretch: 112%; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 40px; }
+/* Why HJC: the photo sits above the words on a phone and behind them on a wide screen. */
+.hjc-why { position: relative; isolation: isolate; background: var(--night); color: var(--white); padding: 0 var(--edge) var(--pad); }
+.hjc-why .wp-block-image { position: relative; margin: 0 calc(-1 * var(--edge)) -28px; aspect-ratio: 5 / 4; overflow: hidden; }
+.hjc-why .wp-block-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+.hjc-why .wp-block-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--night), rgb(11 13 16 / 0) 46%); }
+.hjc-why > h2 { position: relative; margin: 0 0 36px; font-size: clamp(40px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.03em; max-width: 7em; }
+.hjc-why__reasons { position: relative; display: grid; gap: 28px clamp(32px, 5vw, 80px); }
+.hjc-why__reasons > .hjc-why__reason { margin-block: 0; }
+.hjc-why__reason h3 { margin: 0 0 8px; font-size: 24px; }
+.hjc-why__reason p { margin: 0; font-size: 19px; max-width: 26em; color: #dfe3e6; }
+@media (min-width: 900px) {
+	.hjc-why { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100vh, 62vw); padding-top: var(--pad); }
+	.hjc-why .wp-block-image { position: absolute; z-index: -1; inset: 0; margin: 0; aspect-ratio: auto; }
+	.hjc-why .wp-block-image::after { background: linear-gradient(to top, var(--night) 4%, rgb(11 13 16 / 0.82) 24%, rgb(11 13 16 / 0) 62%), linear-gradient(to right, rgb(11 13 16 / 0.7), rgb(11 13 16 / 0) 52%); }
+	.hjc-why__reasons { grid-template-columns: repeat(3, 1fr); }
+}
+/* The words stop following the left edge on very wide screens, so the bike moves over to stay clear of them. */
+@media (min-width: 1500px) {
+	.hjc-why .wp-block-image { left: calc((100vw - 1500px) * 0.35); }
+	.hjc-why .wp-block-image::after { background: linear-gradient(to top, var(--night) 4%, rgb(11 13 16 / 0.82) 24%, rgb(11 13 16 / 0) 62%), linear-gradient(to right, var(--night), rgb(11 13 16 / 0) 52%); }
+}
+
+/* Closing call: HJC blue, once, with the white helmet leaving the frame. */
+.hjc-closing { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(520px, 44vw, 700px); padding: var(--pad) var(--edge); color: var(--white); background: radial-gradient(ellipse 60% 90% at 76% 46%, #1a72cf, var(--blue) 46%, #00356b); }
+.hjc-closing h2 { font-size: clamp(48px, 8vw, 136px); line-height: 0.98; letter-spacing: -0.035em; max-width: 5em; margin-bottom: 32px; }
+.hjc-closing .wp-block-button__link { background: var(--white); color: var(--black); }
+.hjc-closing .wp-block-button__link:hover { background: var(--black); color: var(--white); }
+.hjc-closing :focus-visible { outline-color: var(--white); }
+.hjc-closing .wp-block-image { position: absolute; z-index: -1; right: -34%; bottom: -16%; width: 112%; margin: 0; }
+.hjc-closing img { display: block; width: 100%; filter: drop-shadow(0 34px 38px rgb(0 20 45 / 0.45)); }
+@media (min-width: 760px) {
+	.hjc-closing { justify-content: center; }
+	.hjc-closing .wp-block-image { right: -5%; bottom: auto; top: -7%; width: min(62%, 1020px); }
+}

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"metadata":{"name":"Look closer"},"align":"full","className":"hjc-inside","layout":{"type":"default"}} -->
 <div id="look-closer" class="wp-block-group alignfull hjc-inside"><!-- wp:group {"className":"hjc-inside__helmet","layout":{"type":"default"}} -->
 <div class="wp-block-group hjc-inside__helmet"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/inside-helmet.webp' ) ); ?>" alt="<?php esc_attr_e( 'White full-face helmet with a dark visor, side view', 'hjc-helmets' ); ?>"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/inside-helmet.webp' ) ); ?>" alt="<?php esc_attr_e( 'White HJC RPHA 1N full-face helmet, facing left', 'hjc-helmets' ); ?>"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 

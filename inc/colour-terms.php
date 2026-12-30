@@ -13,7 +13,7 @@ const HJC_SIZE_TAX   = 'pa_size';
 function hjc_term_colour_fields() {
 	return array(
 		'hjc_swatch' => array( __( 'Swatch colour', 'hjc-helmets' ), __( 'The small square shoppers pick.', 'hjc-helmets' ), '#8c8f91' ),
-		'hjc_tile'   => array( __( 'Tile colour', 'hjc-helmets' ), __( 'The background behind the helmet. A pale colour keeps the text readable.', 'hjc-helmets' ), '#d1d3d4' ),
+		'hjc_tile'   => array( __( 'Tile colour', 'hjc-helmets' ), __( 'A faint tint in the grey behind the helmet.', 'hjc-helmets' ), '#d1d3d4' ),
 	);
 }
 
