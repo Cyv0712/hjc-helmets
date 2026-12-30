@@ -2,6 +2,22 @@
 
 A WordPress and WooCommerce theme for a concept helmet store. This is a portfolio project. It is not affiliated with HJC Helmets, and no orders are taken. The HJC name, logo and helmet pictures belong to HJC.
 
+![Home page: a rider at speed with lines of air bending around them, and a slider that raises the wind speed](docs/home.webp)
+
+| Store, with filters that stay in view | Helmet page |
+| --- | --- |
+| ![Store page: size and colour filters on the left, helmets on the right, and sizes to add to the cart on one of them](docs/store.webp) | ![Helmet page: a large photo, size buttons and Add to cart](docs/helmet.webp) |
+
+| Home on a phone | Store on a phone | Helmet on a phone |
+| --- | --- | --- |
+| ![Home page on a phone](docs/phone-home.webp) | ![Store page on a phone, two helmets to a row](docs/phone-store.webp) | ![Helmet page on a phone](docs/phone-helmet.webp) |
+
+Searching "blue modular" shows each helmet in blue:
+
+![Search results: nine flip-up helmets, each shown in blue](docs/search-blue-modular.webp)
+
+Rider photo: [Fabio Quartararo, MotoGP Austria 2026](https://commons.wikimedia.org/wiki/File:MotoGP_2026_Austria_Nr._20_Quartararo_%282%29.jpg) by Lukas Raich, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and darkened at the edges.
+
 This repository holds the theme only. The helmets, pages, photos and settings live in the site's database and uploads folder, so the theme on its own shows an empty store.
 
 - Custom theme in PHP, CSS and plain JavaScript, with no page builder
@@ -41,6 +57,7 @@ It needs WordPress with WooCommerce, and goes in `wp-content/themes/hjc-helmets`
 - `patterns/`: starting versions of the landing sections. Changing these does not change the Home page that already exists.
 - `woocommerce/content-product.php`: one store tile, also used for "More helmets" on helmet pages. Sizes for adding to the cart slide up when a mouse points at the photo. Phones and tablets open the helmet's page instead. Compare it with WooCommerce's copy when WooCommerce reports it as outdated.
 - `assets/js/shop.js`: loading more helmets, the filter panel, adding to the cart and the helmet page
+- `docs/`: the screenshots on this page. The site doesn't use them
 - `assets/js/landing.js`: wind over the rider, the helmet picker and scroll effects
 
 Archivo and Barlow use the SIL Open Font License. GSAP uses its own standard licence (gsap.com/standard-license).
